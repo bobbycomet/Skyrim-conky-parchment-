@@ -1,6 +1,12 @@
 #!/bin/bash
 # skyrim_temp.sh - Fixed for AMD Ryzen (Tctl) + general robustness
 
+# printf and awk format numbers according to LC_NUMERIC, so under a
+# decimal-comma locale (ru_RU, de_DE, ...) "78.4" is an invalid number.
+# LC_ALL rather than LC_NUMERIC, since an LC_ALL set by the user would
+# override LC_NUMERIC.
+export LC_ALL=C
+
 try_sensors_label() {
   command -v sensors &>/dev/null || return 1
   local line temp
