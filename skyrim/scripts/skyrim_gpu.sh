@@ -4,6 +4,10 @@
 # a single integer utilization percentage (0-100). Falls back to
 # 0 if nothing can be read, so the conky bar never breaks.
 
+# Bash printf (and some awks) read numbers by LC_NUMERIC, so under a
+# decimal-comma locale such as ru_RU or de_DE "78.4" is rejected.
+export LC_ALL=C
+
 get_nvidia() {
   command -v nvidia-smi &>/dev/null || return 1
   nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1

@@ -1,6 +1,10 @@
 #!/bin/bash
 # skyrim_bodytemp.sh - Fixed version
 
+# Bash printf (and some awks) read numbers by LC_NUMERIC, so under a
+# decimal-comma locale such as ru_RU or de_DE "78.4" is rejected.
+export LC_ALL=C
+
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 cpu="$("$SCRIPT_DIR/skyrim_temp.sh")"
