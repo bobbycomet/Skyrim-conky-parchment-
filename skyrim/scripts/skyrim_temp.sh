@@ -1,6 +1,10 @@
 #!/bin/bash
 # skyrim_temp.sh - Fixed for AMD Ryzen (Tctl) + general robustness
 
+# Bash printf (and some awks) read numbers by LC_NUMERIC, so under a
+# decimal-comma locale such as ru_RU or de_DE "78.4" is rejected.
+export LC_ALL=C
+
 try_sensors_label() {
   command -v sensors &>/dev/null || return 1
   local line temp
