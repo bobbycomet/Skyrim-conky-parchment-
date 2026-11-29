@@ -1,35 +1,26 @@
 --[[
-  skyrim_i18n.lua -- translations for skyrim_anim.lua
+  locale/ru.lua -- Russian text for skyrim_anim.lua
 
-  English is the source language: every visible string is written in
-  English in skyrim_anim.lua and in the scripts, and is looked up here by
-  that exact English text. Whatever a language doesn't list stays in
-  English, so a partial translation is fine.
+  One file per language, named by its code (ru.lua, de.lua, ...). It is
+  picked from LC_ALL, LC_MESSAGES or LANG; with no file for the language
+  the HUD stays in English. To add a language, copy this file and
+  translate the right-hand sides. Anything left out stays in English.
 
-  The language is picked from LC_ALL, LC_MESSAGES or LANG (the first one
-  that is set), e.g. "ru_RU.UTF-8" -> "ru". To add a language, copy the
-  `ru` block below, rename it to the language code ("de", "fr", ...) and
-  translate the right-hand sides.
-
-  Per-language fields:
+  Fields:
     fonts        -- optional. Balgruf and Dovahkiin only have Latin glyphs,
                     so a language with another script lists fallback
-                    families here; the first one installed with glyphs for
-                    that language is used for body text and the title.
-                    The rune lines (Dragon words, FUS RO DAH) always keep
-                    Dovahkiin, since they are Latin text drawn as runes.
+                    families; the first installed one is used for body
+                    text and the title. Rune lines keep Dovahkiin.
     strings      -- English text -> translation.
-    months       -- month names as they read after the day number
-                    (genitive in Russian), used by date_format.
-    date_format  -- how skyrim_date.sh's "Weekday, Month Day (Sign)" is
-                    rebuilt: {weekday} {day} {month} {sign}.
+    months       -- month names as they read after the day number,
+                    used by date_format.
+    date_format  -- how "Weekday, Month Day (Sign)" from skyrim_date.sh
+                    is rebuilt: {weekday} {day} {month} {sign}.
     uptime_units -- the d/h/m/s suffixes of conky's ${uptime}.
     dragon_words -- Dragon word -> gloss; the word itself stays as is.
 --]]
 
-local M = {}
-
-M.ru = {
+return {
   -- Russian terms follow the official Russian release of Skyrim
   -- (1C-SoftClub): Здоровье/Магия/Запас сил, Довакин, Tamrielic months
   -- and weekdays, standing-stone names.
@@ -659,5 +650,3 @@ M.ru = {
     ["Zun"] = "Оружие",
   },
 }
-
-return M
