@@ -4,12 +4,6 @@
 # be read. Used by skyrim_bodytemp.sh to fold GPU heat into the "Body
 # Temp" stat alongside CPU (and RAM, where available).
 
-# printf and awk format numbers according to LC_NUMERIC, so under a
-# decimal-comma locale (ru_RU, de_DE, ...) "78.4" is an invalid number.
-# LC_ALL rather than LC_NUMERIC, since an LC_ALL set by the user would
-# override LC_NUMERIC.
-export LC_ALL=C
-
 get_nvidia_temp() {
   command -v nvidia-smi &>/dev/null || return 1
   nvidia-smi --query-gpu=temperature.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1

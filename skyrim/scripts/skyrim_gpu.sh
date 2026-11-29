@@ -4,12 +4,6 @@
 # a single integer utilization percentage (0-100). Falls back to
 # 0 if nothing can be read, so the conky bar never breaks.
 
-# printf and awk format numbers according to LC_NUMERIC, so under a
-# decimal-comma locale (ru_RU, de_DE, ...) "78.4" is an invalid number.
-# LC_ALL rather than LC_NUMERIC, since an LC_ALL set by the user would
-# override LC_NUMERIC.
-export LC_ALL=C
-
 get_nvidia() {
   command -v nvidia-smi &>/dev/null || return 1
   nvidia-smi --query-gpu=utilization.gpu --format=csv,noheader,nounits 2>/dev/null | head -n1
