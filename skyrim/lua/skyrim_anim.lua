@@ -59,7 +59,11 @@ require 'cairo'
 math.randomseed(os.time())
 
 local HOME = os.getenv('HOME')
-local ASSET_DIR = HOME .. '/.config/conky/skyrim/images/'
+-- The theme folder: where this file is (…/lua/skyrim_anim.lua), so the theme
+-- works from any folder; ~/.config/conky/skyrim when that is unknown.
+local THEME_DIR = debug.getinfo(1, 'S').source:match('^@(.*)/lua/[^/]*$')
+  or (HOME .. '/.config/conky/skyrim')
+local ASSET_DIR = THEME_DIR .. '/images/'
 
 -- ===== Tuning knobs ======================================================
 local EASE_FACTOR     = 0.12  -- 0-1, how quickly bars ease toward the real value
@@ -99,7 +103,7 @@ end
 local LANG_CODE = system_language()
 local TR = {}
 do
-  local path = HOME .. '/.config/conky/skyrim/lua/locale/' .. LANG_CODE .. '.lua'
+  local path = THEME_DIR .. '/lua/locale/' .. LANG_CODE .. '.lua'
   local f = io.open(path, 'r')
   if f then
     f:close()
@@ -230,7 +234,7 @@ local WORD_FLASH_PAD = 62
 
 local BARS = {
   { name = 'health',      label = T('Health (CPU)'),  expr = '${cpu cpu0}',                                                       color = { 0.72, 0.14, 0.12 } },
-  { name = 'magicka',     label = T('Magicka (GPU)'), expr = '${execi 2 bash ' .. HOME .. '/.config/conky/skyrim/scripts/skyrim_gpu.sh}', color = { 0.20, 0.38, 0.62 } },
+  { name = 'magicka',     label = T('Magicka (GPU)'), expr = '${execi 2 bash ' .. THEME_DIR .. '/scripts/skyrim_gpu.sh}', color = { 0.20, 0.38, 0.62 } },
   { name = 'stamina',     label = T('Stamina (RAM)'), expr = '${memperc}',                                                        color = { 0.28, 0.48, 0.20 } },
   { name = 'carryweight', label = T('Carry Weight (DISK)'),  expr = '${fs_used_perc /}',                                                color = { 0.68, 0.52, 0.14 } },
 }
@@ -242,8 +246,8 @@ local BARS = {
 --   'temp'    -- the default arrow, swapped for Survival_Warm/Cold
 --               artwork when the body-temp average crosses a threshold
 local STAT_LINES = {
-  { label = T('Weather'),       expr = '${execi 900 bash ' .. HOME .. '/.config/conky/skyrim/scripts/skyrim_weather.sh}',   suffix = '',    icon = 'weather' },
-  { label = T('Body Temp'),     expr = '${execi 5 bash ' .. HOME .. '/.config/conky/skyrim/scripts/skyrim_bodytemp.sh}',    suffix = '°C',  icon = 'temp' },
+  { label = T('Weather'),       expr = '${execi 900 bash ' .. THEME_DIR .. '/scripts/skyrim_weather.sh}',   suffix = '',    icon = 'weather' },
+  { label = T('Body Temp'),     expr = '${execi 5 bash ' .. THEME_DIR .. '/scripts/skyrim_bodytemp.sh}',    suffix = '°C',  icon = 'temp' },
   { label = T('Playtime'),      expr = '${uptime}',                                                                  suffix = '',    icon = 'arrow', localize = localize_uptime },
   { label = T('Followers'),     expr = '${processes}',                                                               suffix = ' ' .. T('active'), icon = 'arrow' },
   { label = T('Current Quest'), expr = '${top name 1}',                                                              suffix = '',    icon = 'arrow' },
@@ -1487,7 +1491,7 @@ local function draw_date_and_dragon(cr, y, ww, pulse)
   cairo_select_font_face(cr, FONT_BODY, CAIRO_FONT_SLANT_ITALIC, CAIRO_FONT_WEIGHT_NORMAL)
   cairo_set_font_size(cr, DATE_FONT_SIZE)
 
-  local date_text = localize_date(conky_parse('${execi 60 bash ' .. HOME .. '/.config/conky/skyrim/scripts/skyrim_date.sh}'))
+  local date_text = localize_date(conky_parse('${execi 60 bash ' .. THEME_DIR .. '/scripts/skyrim_date.sh}'))
   local extents = cairo_text_extents_t:create()
   fit_font_size(cr, date_text, DATE_FONT_SIZE, ww - PAD_X * 2)
   cairo_text_extents(cr, date_text, extents)
